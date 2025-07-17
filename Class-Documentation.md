@@ -1,9 +1,7 @@
-## Exposed classes
+## LtAmp
 
-### LtAmp
+## LtAmpAsync
 
-### LtAmpAsync
+## HidWrapper
 
-### HidWrapper
-
-### HidDevice
+## HidDevice
