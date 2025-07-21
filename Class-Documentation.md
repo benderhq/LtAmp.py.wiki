@@ -1,3 +1,13 @@
+## 🔖 Explanation of Organization
+
+The following descriptors/headers are used to organize the methods and variables applicable to each class detailed in this documentation file.
+
+- **🆕 Instantiation:** how to create a new instance of the class.
+- **💬 Exposed Variables:** declared upon object initialization and can be read/modified.
+- **⚙️ Configuration Methods:** generally unimportant setup/debugging methods
+- **📝 Action Methods:** modify values or relay instructions
+- **🔮 Request Methods:** return information from a device/variable
+
 ## 🎸 `LtAmpBase`
 
 The LtAmpBase class contains the key, shared methods and configuration options that exist between both the synchronous and asynchronous child classes, which are documented below.
@@ -6,7 +16,7 @@ The LtAmpBase class contains the key, shared methods and configuration options t
 
 Instead of instantiating LtAmpBase, you should instantiate one of its child-classes: LtAmpSync or LtAmp
 
-### 🔌 Exposed Variables
+### 💬 Exposed Variables
 
 #### `device`
 
@@ -14,7 +24,11 @@ Instance of `HidDevice` typically set by `connect()`. Can be set externally to a
 
 #### `hid_wrapper`
 
-An instance of `HidWrapper` declared for each LtAmpBase-inheriting class, this can be accessed in instances where HidWrapping functionality needs to be altered or customized. LtAmpBase's `self.debug` is passed through to the `HidWrapp`
+An instance of `HidWrapper` declared for each LtAmpBase-inheriting class, this can be accessed in instances where HidWrapping functionality needs to be altered or customized. LtAmpBase's `self.debug` is passed through to the `HidWrapper`
+
+#### `debug`
+
+Whether received input data from the amp should be printed
 
 ### ⚙️ Configuration Methods
 
@@ -75,6 +89,10 @@ Closes the audition state and returns to previous preset/modal state.
 
 Send a floating point gain value between -15.0 and 15.0 dB which will be configured as the gain value used for USB connections.
 
+### 🔮 Request Methods
+
+N/A: All request methods are declared in `LtAmp` and `LtAmpAsync` respectively.
+
 ## 🫸 `LtAmp`
 
 The LtAmp class (aka LtAmpSync.py) is based on the LtAmpBase class and implements the primary mehtods synchronously.
@@ -85,7 +103,7 @@ The LtAmp class (aka LtAmpSync.py) is based on the LtAmpBase class and implement
 amp = LtAmp(debug=False)
 ```
 
-### 🔌 Exposed Variables
+### 💬 Exposed Variables
 
 The LtAmp (synchronous) class has no additional variables not preset in the base class.
 
@@ -141,6 +159,8 @@ Returns a string product name for the connected device or raises an error.
 
 ## 🧵 `LtAmpAsync`
 
+An asynchronous version of the `LtAmp` class.
+
 ### 🆕 Instantiation
 
 ```
@@ -149,11 +169,11 @@ amp = LtAmpAsync(debug=False)
 
 ### 💬 Exposed Variables
 
-All `LtAmpBase` variables are inherited with the addition of:
+all `ltampbase` variables are inherited with the addition of:
 
 #### `loop`
 
-Returns and can be set to a asyncio event loop
+returns and can be set to a asyncio event loop
 
 ### ⚙️ Configuration Methods
 
@@ -171,7 +191,96 @@ All methods are the same as in `LtAmp` with the modification of being `asyncio` 
 
 A wrapped class for HID USB devices which supports Windows, Linux, and (probably) MacOS.
 
+> [!NOTE]
+> This class is largely independent of LtAmp library and may be eventually spun-off into a separate module. However, I found it necessary because I couldn't get any pre-existing hid library to work consistently across platforms.
+
+### 🆕 Instantiation
+
+Creates a new HidWrapper, assigning the `self.backend` and `self.hid_lib` variables based on the detected platform's respective HID module (pywinusb for Windows and hidapi for Linux/MacOS).
+
+```
+hid_wrapper = HidWrapper(debug=False)
+```
+
+### 💬 Exposed Variables
+
+#### `backend`
+
+String value of either `"hidapi"`
+
+#### `hid_lib`
+
+Actual object instance of either `pywinusb.hid` or `hid` (from hidapi).
+
+#### `debug`
+
+Whether debug logs should be printed for HID device writes.
+
+### ⚙️ Configuration Methods
+
+N/A: `self._setup_hid_library` is auto-called by `self.__init__` but should ideally not be messed with.
+
+### 📝 Action Methods
+
+#### `open_device(device_info)`
+
+Takes a dictionary containing at least a path string key, opens and returns an `HidDevice` object instance which can be actively communicated-with.
+
+### 🔮 Request Methods
+
+#### `enumerate_devices()`
+
+Returns a list of hid devices found.
+
 ## 🔌 `HidDevice`
 
-A particular HID USB device which can be opened, written to, and read from.
+A unified interface for dealing with a particular HID USB device which can be opened and have data written to and read from.
 
+### 🆕 Instantiation
+
+```
+device = HIDDevice(self.hid_lib.device(), backend=lib, debug=False)
+```
+
+### 💬 Exposed Variables
+
+#### `device`
+
+Set to a HID lib's device object by `self.__init__`.
+
+#### `backend`
+
+Either "hidapi" or "pywinusb" depending on platform. Determines how data is written.
+
+#### `debug`
+
+Whether or not debug messages should be printed for data received.
+
+#### `input_callback`
+
+Callback function for when data is received from USB HID device.
+
+### ⚙️ Configuration Methods
+
+#### `set_input_callback(callback)`
+
+Sets a function (with a data parameter) to be called when new data is read from the HID USB device.
+
+### 📝 Action Methods
+
+#### `write(data)`
+
+Writes data to HID USB device.
+
+#### `close()`
+
+Closes device connection, opening it to be used by other applications/services.
+
+### 🔮 Request Methods
+
+#### `read(length=64, timeout_ms=100)`
+
+> [!WARNING]
+> This method is for HidAPI Only!
+
+Can be used to read a specified amount of data over a specified time interval from the HID device.
