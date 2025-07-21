@@ -1,12 +1,12 @@
-## `LtAmpBase`
+## 🎸 `LtAmpBase`
 
 The LtAmpBase class contains the key, shared methods and configuration options that exist between both the synchronous and asynchronous child classes, which are documented below.
 
-### Instantiation
+### 🆕 Instantiation
 
 Instead of instantiating LtAmpBase, you should instantiate one of its child-classes: LtAmpSync or LtAmp
 
-### Exposed Variables
+### 🔌 Exposed Variables
 
 #### `device`
 
@@ -16,7 +16,7 @@ Instance of `HidDevice` typically set by `connect()`. Can be set externally to a
 
 An instance of `HidWrapper` declared for each LtAmpBase-inheriting class, this can be accessed in instances where HidWrapping functionality needs to be altered or customized. LtAmpBase's `self.debug` is passed through to the `HidWrapp`
 
-### Configuration Methods
+### ⚙️ Configuration Methods
 
 Both classes inherit the same key setup methods from LtAmpBase
 
@@ -51,7 +51,7 @@ In order to begin receiving data from the amp, you should send the `SYNC_BEGIN` 
 
 Finalizes the symbolic sync process with the amp.
 
-### Action Methods
+### 📝 Action Methods
 
 All current action methods (setting/pushing information to an amp) are common between synchronous/asynchronous child-classes.
 
@@ -75,21 +75,29 @@ Closes the audition state and returns to previous preset/modal state.
 
 Send a floating point gain value between -15.0 and 15.0 dB which will be configured as the gain value used for USB connections.
 
-## `LtAmp`
+## 🫸 `LtAmp`
 
 The LtAmp class (aka LtAmpSync.py) is based on the LtAmpBase class and implements the primary mehtods synchronously.
 
-### Instantiation
+### 🆕 Instantiation
 
 ```
-amp = LtAmp(debug=True)
+amp = LtAmp(debug=False)
 ```
 
-### Exposed Variables
+### 🔌 Exposed Variables
 
 The LtAmp (synchronous) class has no additional variables not preset in the base class.
 
-### Request Methods
+### ⚙️ Configuration Methods
+
+All configuration methods are inherited from `LtAmpBase`.
+
+### 📝 Action Methods
+
+All action methods are also inherited from `LtAmpBase`.
+
+### 🔮 Request Methods
 
 #### `request_connection_status()`
 
@@ -131,9 +139,33 @@ Supported by only LT4 amps, footswitch mode is returned or error is raised.
 
 Returns a string product name for the connected device or raises an error.
 
-## `LtAmpAsync`
+## 🧵 `LtAmpAsync`
 
-### Instantiation
+### 🆕 Instantiation
+
+```
+amp = LtAmpAsync(debug=False)
+```
+
+### 🔌 Exposed Variables
+
+All `LtAmpBase` variables are inherited with the addition of:
+
+#### `loop`
+
+Returns and can be set to a asyncio event loop
+
+### ⚙️ Configuration Methods
+
+All configuration methods are inherited from `LtAmpBase`.
+
+### 📝 Action Methods
+
+All action methods are also inherited from `LtAmpBase`.
+
+### 🔮 Request Methods
+
+All methods are the same as in `LtAmp` with the modification of being `asyncio` `wait`-ed-`_for` and asynchronous.
 
 ## `HidWrapper`
 
