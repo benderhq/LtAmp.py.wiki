@@ -1,3 +1,5 @@
-Welcome to the lt25.py wiki!
+Welcome to the LtAmp.py wiki!
 
-To navigate this wiki, use the right sidebar.
+> [!TIP]
+> This wiki is quite WIP but to navigate the docs, use the right sidebar.
+
