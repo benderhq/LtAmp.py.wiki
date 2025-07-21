@@ -147,7 +147,7 @@ Returns a string product name for the connected device or raises an error.
 amp = LtAmpAsync(debug=False)
 ```
 
-### 🔌 Exposed Variables
+### 💬 Exposed Variables
 
 All `LtAmpBase` variables are inherited with the addition of:
 
@@ -167,7 +167,11 @@ All action methods are also inherited from `LtAmpBase`.
 
 All methods are the same as in `LtAmp` with the modification of being `asyncio` `wait`-ed-`_for` and asynchronous.
 
-## `HidWrapper`
+## 🌯 `HidWrapper`
 
-## `HidDevice`
+A wrapped class for HID USB devices which supports Windows, Linux, and (probably) MacOS.
+
+## 🔌 `HidDevice`
+
+A particular HID USB device which can be opened, written to, and read from.
 
