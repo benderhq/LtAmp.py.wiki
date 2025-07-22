@@ -99,7 +99,7 @@ The LtAmp class (aka LtAmpSync.py) is based on the LtAmpBase class and implement
 
 ### 🆕 Instantiation
 
-```
+```python
 amp = LtAmp(debug=False)
 ```
 
@@ -163,7 +163,7 @@ An asynchronous version of the `LtAmp` class.
 
 ### 🆕 Instantiation
 
-```
+```python
 amp = LtAmpAsync(debug=False)
 ```
 
@@ -198,7 +198,7 @@ A wrapped class for HID USB devices which supports Windows, Linux, and (probably
 
 Creates a new HidWrapper, assigning the `self.backend` and `self.hid_lib` variables based on the detected platform's respective HID module (pywinusb for Windows and hidapi for Linux/MacOS).
 
-```
+```python
 hid_wrapper = HidWrapper(debug=False)
 ```
 
@@ -224,8 +224,6 @@ N/A: `self._setup_hid_library` is auto-called by `self.__init__` but should idea
 
 #### `open_device(device_info)`
 
-Takes a dictionary containing at least a path string key, opens and returns an `HidDevice` object instance which can be actively communicated-with.
-
 ### 🔮 Request Methods
 
 #### `enumerate_devices()`
@@ -238,7 +236,7 @@ A unified interface for dealing with a particular HID USB device which can be op
 
 ### 🆕 Instantiation
 
-```
+```python
 device = HIDDevice(self.hid_lib.device(), backend=lib, debug=False)
 ```
 
