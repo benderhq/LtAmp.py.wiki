@@ -30,6 +30,10 @@ An instance of `HidWrapper` declared for each LtAmpBase-inheriting class, this c
 
 Whether received input data from the amp should be printed
 
+#### `timeout`
+
+The max amoount of time given for requests to be returned by the amp. Can be specified during instantiation also.
+
 ### ⚙️ Configuration Methods
 
 Both classes inherit the same key setup methods from LtAmpBase
@@ -99,8 +103,10 @@ The LtAmp class (aka LtAmpSync.py) is based on the LtAmpBase class and implement
 
 ### 🆕 Instantiation
 
+All instantiation arguments are optional and default to the values shown below.
+
 ```python
-amp = LtAmp(debug=False)
+amp = LtAmp(debug=False, timeout=2.0)
 ```
 
 ### 💬 Exposed Variables
@@ -163,8 +169,10 @@ An asynchronous version of the `LtAmp` class.
 
 ### 🆕 Instantiation
 
+Note that all instantiation arguments are optional and default to the values shown below.
+
 ```python
-amp = LtAmpAsync(debug=False)
+amp = LtAmpAsync(debug=False, timeout=2.0)
 ```
 
 ### 💬 Exposed Variables
